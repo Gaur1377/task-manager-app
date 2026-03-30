@@ -1,0 +1,18 @@
+from sqlalchemy import Column, Integer, String, Date, ForeignKey
+from database import Base
+
+class Task(Base):
+    __tablename__ = "tasks"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    title = Column(String, nullable=False)
+    description = Column(String, nullable=False)
+
+    due_date = Column(Date, nullable=False)
+
+    status = Column(String, nullable=False)
+    # Values: "To-Do", "In Progress", "Done"
+
+    # Self-referencing foreign key (dependency)
+    blocked_by = Column(Integer, ForeignKey("tasks.id"), nullable=True)
